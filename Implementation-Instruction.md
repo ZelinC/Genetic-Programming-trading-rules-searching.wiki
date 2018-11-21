@@ -63,10 +63,10 @@ After finishing Step 5, you can already jump to Step 7 for results check and tra
 
 The log file contains the general trading performance information about candidate trading rules. One can use the log file to identify top rules from the saved candidate trading rules. 
 
-For a selected trading rule, we can visualise its historical performance in the past training/validation/test periods. It sample trading rules are provided [here](). 
+For a selected trading rule, we can visualise its historical performance in the past training/validation/test periods. The sample I used below for plotting can be downloaded [here](https://github.com/ZelinC/Trading-rule-searching-Genetic-Programming-two-phase-searching-methodology/blob/master/train2_rules.RData). 
 ```
 selected_rule = top5_rules[[40]]
-rule_visualisation(rule, dataframe, GP_hyperparam[['training period']], GP_hyperparam[['validation period']], GP_hyperparam[['test period']])
+rule_visualisation(rule, dataframe, GP_hyperparam[['training period']], GP_hyperparam[['validation period']], GP_hyperpar## ## am[['test period']])
 ```
 ![alt text](https://github.com/ZelinC/Trading-rule-searching-Genetic-Programming-two-phase-searching-methodology/blob/master/sample_rule_performance.png)
 
