@@ -1,4 +1,3 @@
-#Implementation of the two-stage Genetic Programming searching system: 
 
 ### Step 1: open user interface
 `Double_Evolution_GP.R`
@@ -7,34 +6,34 @@
 - TTR, plyr, zoo, xts, rlist, plotly, ggplot2, rstudioapi
 
 ### Step 3: configure Genetic Programming hyper-parameters 
-Hyperparameters are saved in a R dictionary `GP_hyperparam`, the keys of the dictionary are explained in the following. On the user interface `Double_Evolution_GP.R`, one can simply adjust those input values.
+Hyperparameters are saved in an R dictionary `GP_hyperparam`, the keys of the dictionary are explained in the following. On the user interface `Double_Evolution_GP.R`, one can simply adjust those input values.
 
 * `number of trials`: 
 defines the number of independent trading rules that the first phase will search.
 
 * `number of population`: 
-defines number of trading rules in each population for evolution purpose.
+defines the number of trading rules in each population for evolution purpose.
 
 * `number of evolution`: defines iterations that a population will be evolved.
 
-* `elite ratio`: defines number of top trading rules are guarenteed to survive to the next generation.
+* `elite ratio`: defines the number of top trading rules are guaranteed to survive to the next generation.
 
-* `mutation rate`: defines probability of mutation happens during crossover.
+* `mutation rate`: defines the probability of mutation happens during the crossover.
 
 * `principal size`: defines the size of principal we assume that a trader has when he/she enter the market at the beginning. 
 
-* `transaction cost`: defines the transaction fee for each trasaction, we can increase it to prevent high-frequency trading activity. 
+* `transaction cost`: defines the transaction fee for each transaction, we can increase it to prevent high-frequency trading activity. 
 
 * `tree max depth`: defines the hierarchical complexity of a trading rule.
 
 * `fitness type`: defines the type of fitness that we evaluate trading rule performance. Available options are 
-`returns` for total return, `correctness` for average next trading day market movement prediction correctness, `sharpe` for sharpe ratio, i.e. takes return volatility into account.
+`returns` for total return, `correctness` for average next trading day market movement prediction correctness, `sharpe` for Sharpe ratio, i.e. take return volatility into account.
 
 * `training period`: the period that we will search for profitable trading rules. 
 
-* `validation period`: the period that we filter trading rules for based on its 'out-of-sample' performance. It should not be too short to let the rule to be test under various market structure. Short validation period can rules biased towards those performed well in a limited market structure. 
+* `validation period`: the period that we filter trading rules for based on its 'out-of-sample' performance. It should not be too short to let the rule to be tested under various market structure. Short validation period can rules biased towards those performed well in a limited market structure. 
 
-* `test period`: rules pass the validation period filter can be tested for its performance under test period. The idea is to check whether GP searched rules are profitable if they get selected through their training and validation period performance and implemented in the real world senario. 
+* `test period`: rules pass the validation period filter can be tested for its performance under test period. The idea is to check whether GP searched rules are profitable if they get selected through their training and validation period performance and implemented in the real world scenario. 
 
 * `rule file name`: defines the name of the file that we save the searched rules.
 
@@ -54,10 +53,10 @@ source('Source_preparation.R')
 double_evolution_GP_1st_phase(dataframe, GP_hyperparam)
 ```
 It is recommended to leave the computer for a night if we have a large searching space. 
-Alternative, parallel computing on GP is available. Please click [here](https://github.com/ZelinC/Trading-rule-searching-Genetic-Programming-two-phase-searching-methodology/wiki/GP-parallel-computing) for information about using parallel computing to hardly cut down GP running time. 
+Alternatively, parallel computing on GP is available. Please click [here](https://github.com/ZelinC/Trading-rule-searching-Genetic-Programming-two-phase-searching-methodology/wiki/GP-parallel-computing) for information about using parallel computing to hardly cut down GP running time. 
 
 ### Step 6: :coffee: let GP runs the second-phase search
-After finishing Step 5, you can already jump to Step 7 for results check and trading rule performance visualisation. But Step 6 can really help you to find even better trading rules using the rules that you found in Step 5, and it does not cost much time compare to Step 5. It took about 1.5 hours to iterate 10,000 rules with 20 years horizon on data. 
+After finishing Step 5, you can already jump to Step 7 for results check and trading rule performance visualisation. But Step 6 can indeed help you to find even better trading rules just using the rules that you found in Step 5, and it spends much less time compared to Step 5. It took about 1.5 hours to iterate 10,000 rules with 20 years horizon on data, while the 10,000 rules generated from Step 5 took me more than a day. 
 
 ### Step 7: collect and visualise the results
 
@@ -70,5 +69,9 @@ rule_visualisation(rule, dataframe, GP_hyperparam[['training period']], GP_hyper
 ```
 ![alt text](https://github.com/ZelinC/Trading-rule-searching-Genetic-Programming-two-phase-searching-methodology/blob/master/sample_rule_performance.png)
 
-You can also use function `rule_printer()` to check the hicharacal structure of trading rules
+You can also use function `rule_printer()` to check the hierarchical structure of trading rules
 ![alt text](https://github.com/ZelinC/Trading-rule-searching-Genetic-Programming-two-phase-searching-methodology/blob/master/rule_printer.PNG)
+
+It is hard to explain the buy rule using words, but as long as we under the hierarchical structure, it will be easy to understand how a rule works. We take the sell rule for an explanation given its simple structure. 
+
+The sell rule says that we make an XOR gate on the indicator generated from `MACD.fn` and `smaller.fn`. `MACD.fn` works the same as how we look at MACD for a short indicator, as the signal line cross below the MACD line. `smaller.fn` compares the Exponential Moving Average of period high price in the past 25 periods, and the Simple Moving Average of the period close price in the past 126 periods. 
