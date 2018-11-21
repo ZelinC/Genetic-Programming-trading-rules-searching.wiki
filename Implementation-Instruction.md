@@ -8,7 +8,7 @@
 ### Step 3: configure Genetic Programming hyper-parameters in R dictionary **GP_hyperparam**, the keys are explained in the following.
 
 * 'number of trials': 
-defines number of independent trading rules that the first phase will search
+defines the number of independent trading rules that the first phase will search
 
 * 'number of population': 
 defines number of trading rules in each population for evolution purpose
@@ -26,7 +26,9 @@ source('Double_Evolution_GP_backend.R')
 source('Source_preparation.R')
 ```
 
-### Step 5: wait for couple of hours or leave the computer for a night depends on the scale of the searching task.
+### Step 5: :coffee: let GP runs
+It is recommended to leave the computer for a night if we have a large searching space. 
+Alternative, parallel computing on GP is available. Please click [here](https://github.com/ZelinC/Trading-rule-searching-Genetic-Programming-two-phase-searching-methodology/wiki/GP-parallel-computing) for information about using parallel computing to hardly cut down GP running time. 
 
 ### Step 6: collect and visualise the results
 
