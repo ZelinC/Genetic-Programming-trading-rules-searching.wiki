@@ -1,9 +1,10 @@
 
 ### Step 1: open user interface
-`Double_Evolution_GP.R`
+* Open R, and then open `Double_Evolution_GP.R`.
 
 ### Step 2: install essential R packages 
-- TTR, plyr, zoo, xts, rlist, plotly, ggplot2, rstudioapi
+* Use `install.packages()` to install following packages `TTR`, `plyr`, `zoo`, `xts`, `rlist`, `plotly`, `ggplot2`, `rstudioapi`. Skip the installation if those packages are already installed in the system. 
+* After the installation, run `library()` to call those packages into use, e.g. `library('TTR')`. 
 
 ### Step 3: configure Genetic Programming hyper-parameters 
 Hyperparameters are saved in an R dictionary `GP_hyperparam`, the keys of the dictionary are explained in the following. On the user interface `Double_Evolution_GP.R`, one can simply adjust those input values.
@@ -48,14 +49,14 @@ source('Double_Evolution_GP_backend.R')
 source('Source_preparation.R')
 ```
 
-### Step 5: :coffee: let GP runs the first-phase search
+### Step 5: :coffee: first-phase GP search
 ```
 double_evolution_GP_1st_phase(dataframe, GP_hyperparam)
 ```
 It is recommended to leave the computer for a night if we have a large searching space. 
 Alternatively, parallel computing on GP is available. Please click [here](https://github.com/ZelinC/Trading-rule-searching-Genetic-Programming-two-phase-searching-methodology/wiki/GP-parallel-computing) for information about using parallel computing to hardly cut down GP running time. 
 
-### Step 6: :coffee: let GP runs the second-phase search
+### Step 6: :coffee: second-phase GP search
 After finishing Step 5, you can already jump to Step 7 for results checking and trading rule performance visualisation. But Step 6 can indeed help you to find even better trading rules just using the rules that you found in Step 5, and it spends much less time compared to Step 5. It took about 1.5 hours to iterate 10,000 rules with 20 years horizon on data, while the 10,000 rules generated from Step 5 took me more than a day. 
 ```
 GP_hyperparam['number of evolution']  = 20
