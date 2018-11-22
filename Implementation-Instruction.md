@@ -56,7 +56,7 @@ It is recommended to leave the computer for a night if we have a large searching
 Alternatively, parallel computing on GP is available. Please click [here](https://github.com/ZelinC/Trading-rule-searching-Genetic-Programming-two-phase-searching-methodology/wiki/GP-parallel-computing) for information about using parallel computing to hardly cut down GP running time. 
 
 ### Step 6: :coffee: let GP runs the second-phase search
-After finishing Step 5, you can already jump to Step 7 for results check and trading rule performance visualisation. But Step 6 can indeed help you to find even better trading rules just using the rules that you found in Step 5, and it spends much less time compared to Step 5. It took about 1.5 hours to iterate 10,000 rules with 20 years horizon on data, while the 10,000 rules generated from Step 5 took me more than a day. 
+After finishing Step 5, you can already jump to Step 7 for results checking and trading rule performance visualisation. But Step 6 can indeed help you to find even better trading rules just using the rules that you found in Step 5, and it spends much less time compared to Step 5. It took about 1.5 hours to iterate 10,000 rules with 20 years horizon on data, while the 10,000 rules generated from Step 5 took me more than a day. 
 ```
 GP_hyperparam['number of evolution']  = 20
 GP_hyperparam['elite ratio']          = 0.1
@@ -83,3 +83,7 @@ You can also use function `rule_printer()` to check the hierarchical structure o
 It is hard to explain the buy rule using words, but as long as we under the hierarchical structure, it will be easy to understand how a rule works. We take the sell rule for an explanation given its simple structure. 
 
 The sell rule says that we make an XOR gate on the indicator generated from `MACD.fn` and `smaller.fn`. `MACD.fn` works the same as how we look at MACD for a short indicator, as the signal line cross below the MACD line. `smaller.fn` compares the Exponential Moving Average of period high price in the past 25 periods, and the Simple Moving Average of the period close price in the past 126 periods. (For more information about the construction of trading rules, click [here](https://github.com/ZelinC/Trading-rule-searching-Genetic-Programming-two-phase-searching-methodology/wiki/GP-mechanism-and-building-blocks)
+
+
+### Candidate trading rule selection for actual implementation
+After running step 1 to 7, you should have generated a large group of candidate trading rules. So the next issue is which rule should we pick for real-world trading implementation. Click [here](https://github.com/ZelinC/Trading-rule-searching-Genetic-Programming-two-phase-searching-methodology/wiki/Trading-rule-selection-for-real-world-implementation) for recommendations and discussion. 
