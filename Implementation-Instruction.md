@@ -79,6 +79,7 @@ rule_visualisation(rule, dataframe, GP_hyperparam[['training period']], GP_hyper
 ![alt text](https://github.com/ZelinC/Trading-rule-searching-Genetic-Programming-two-phase-searching-methodology/blob/master/sample_rule_performance.png)
 
 You can also use function `rule_printer()` to check the hierarchical structure of trading rules
+
 ![alt text](https://github.com/ZelinC/Trading-rule-searching-Genetic-Programming-two-phase-searching-methodology/blob/master/rule_printer.PNG)
 
 It is hard to explain the buy rule using words, but as long as we under the hierarchical structure, it will be easy to understand how a rule works. We take the sell rule for an explanation given its simple structure. 
