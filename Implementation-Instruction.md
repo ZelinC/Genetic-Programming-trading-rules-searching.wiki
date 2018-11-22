@@ -82,7 +82,7 @@ You can also use function `rule_printer()` to check the hierarchical structure o
 
 It is hard to explain the buy rule using words, but as long as we under the hierarchical structure, it will be easy to understand how a rule works. We take the sell rule for an explanation given its simple structure. 
 
-The sell rule says that we make an XOR gate on the indicator generated from `MACD.fn` and `smaller.fn`. `MACD.fn` works the same as how we look at MACD for a short indicator, as the signal line cross below the MACD line. `smaller.fn` compares the Exponential Moving Average of period high price in the past 25 periods, and the Simple Moving Average of the period close price in the past 126 periods. (For more information about the construction of trading rules, click [here](https://github.com/ZelinC/Trading-rule-searching-Genetic-Programming-two-phase-searching-methodology/wiki/GP-mechanism-and-building-blocks)
+The sell rule says that we make an XOR gate on the indicator generated from `MACD.fn` and `smaller.fn`. `MACD.fn` works the same as how we look at MACD for a short indicator, as the signal line cross below the MACD line. `smaller.fn` compares the Exponential Moving Average of period high price in the past 25 periods, and the Simple Moving Average of the period close price in the past 126 periods. Click click [here](https://github.com/ZelinC/Trading-rule-searching-Genetic-Programming-two-phase-searching-methodology/wiki/GP-mechanism-and-building-blocks) for more information about the construction of trading rules.
 
 
 ### Candidate trading rule selection for actual implementation
