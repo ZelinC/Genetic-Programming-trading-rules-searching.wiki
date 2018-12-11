@@ -11,13 +11,26 @@ The short indicator is read as following: if RSI is larger than 80, the True nod
 
 Here the functions are represented by a circled node in the tree and its associated parameters if applicable are represented in diamonds. My GP has include a wide range of selected technical trading rules from `TTR` package and some widely used mathematical operators in tree-structure creation for connectivity of functions. The following table summarises the functions that are implemented in this program, and the type of functions that reveal possible connections. 
 
-| Function  | input | param range | output type | comments |
-| ------------- | ------------- | ------------- | ------------- | ------------- |
-| AND  | Content Cell  | ------------- | ------------- | ------------- |
-| OR  | Content Cell  | ------------- | ------------- | ------------- |
-| OR  | Content Cell  | ------------- | ------------- | ------------- |
-| OR  | Content Cell  | ------------- | ------------- | ------------- |
-| OR  | Content Cell  | ------------- | ------------- | ------------- |
+| R function name | # input functions | input function types | param range | output type | comments |
+| -------------   | -------------     | -------------        | ------------- | ------------- | ------------- |
+| AND             | 2                 | Boolean              | ------------- | ------------- | ------------- |
+| OR              | 2                 | Boolean              | ------------- |
+| XOR             | 2                 | Boolean              | ------------- |
+| T               | -                 | -------------        | ------------- |
+| F               | -                 | -------------        | ------------- |
+| >               | 2                 | Float                | ------------- |
+| <               | 2                 | Float                | ------------- |
+| MAX             | 1                 | Float                | ------------- |
+| MIN             | 1                 | Float                | ------------- |
+| SMA             | 1                 | Float                | ------------- |
+| EMA             | 1                 | Float                | ------------- |
+| LAG             | 1                 | Float                | ------------- |
+| MACD            | 1                 | Float                | ------------- |
+| RSI             | 1                 | Float                | ------------- |
+| STO             | 1                 | Float                | ------------- |
+| Close price     | -                 | -------------        | ------------- |
+| Daily high price| -                 | -------------        | ------------- |
+| Daily low price | -                 | -------------        | ------------- |
 
 
 ### Population of trading rules
