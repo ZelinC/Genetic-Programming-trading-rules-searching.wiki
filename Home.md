@@ -1,4 +1,4 @@
-Welcome to the Trading-rule-searching-Genetic-Programming-two-phase-searching-methodology wiki!
+Welcome to the Genetic-Programming-trading-rules-searching wiki!
 
 Here are the links:
 * [Implementation instruction](https://github.com/ZelinC/Trading-rule-searching-Genetic-Programming-two-phase-searching-methodology/wiki/Implementation-Instruction)
