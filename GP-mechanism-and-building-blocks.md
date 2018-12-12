@@ -43,8 +43,12 @@ Now, we start from market period t = 0, with market investment decision d<sub>t<
 
 <a href="https://www.codecogs.com/eqnedit.php?latex=d_{t&plus;1}&space;=&space;\begin{cases}&space;d_{t},&space;&&space;\text{for&space;}&space;l_t&space;=&space;s_t&space;\\&space;1,&space;&&space;\text{for&space;}&space;l_t&space;=&space;1&space;\text{&space;and&space;}&space;s_t&space;=&space;0&space;\\&space;-1,&space;&&space;\text{for&space;}&space;l_t&space;=&space;0&space;\text{&space;and&space;}&space;s_t&space;=&space;1&space;\end{cases}" target="_blank"><img src="https://latex.codecogs.com/svg.latex?d_{t&plus;1}&space;=&space;\begin{cases}&space;d_{t},&space;&&space;\text{for&space;}&space;l_t&space;=&space;s_t&space;\\&space;1,&space;&&space;\text{for&space;}&space;l_t&space;=&space;1&space;\text{&space;and&space;}&space;s_t&space;=&space;0&space;\\&space;-1,&space;&&space;\text{for&space;}&space;l_t&space;=&space;0&space;\text{&space;and&space;}&space;s_t&space;=&space;1&space;\end{cases}" title="d_{t+1} = \begin{cases} d_{t}, & \text{for } l_t = s_t \\ 1, & \text{for } l_t = 1 \text{ and } s_t = 0 \\ -1, & \text{for } l_t = 0 \text{ and } s_t = 1 \end{cases}" /></a> 
 
+1 indicates we stay long in the market, -1 indicates stay short in the market and 0 indicates leave out the market which only happens in the first few periods before the first market entry.  
 
 ### Population of trading rules
+Genetic Program first randomly generate a group of trading rules, then evolve this group using evolution algorithms into a group of better trading rules. The group in GP language is called the population. 
+
+It has no clear conclusion in existing literature on optimal population size. You are welcome to play around with the hyper-parameters. In my research, I used small population size (30) for trading rules searching which takes the advantage of parallel computing over 10,000 populations. Then combine the searched 10,000 rules (the best one from each population) again in a big population with size 10,000 for the second round search. People can also try to run GP in only one stage with 300,000 population size, and the searching area is larger than the former. However, this methodology suffers from computational burden. It will possibly take couple of hours for 300,000 trading rules to do one iteration (evolution).
 
 ### Evolution algorihtms
 
