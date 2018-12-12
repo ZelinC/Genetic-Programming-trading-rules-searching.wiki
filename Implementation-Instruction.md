@@ -1,13 +1,13 @@
 
 ### Step 1: open user interface
-* Open R, and then open `Double_Evolution_GP.R`.
+* Open R, and then open `first_phase_GP_setup.R`.
 
 ### Step 2: install essential R packages 
 * Use `install.packages()` to install following packages `TTR`, `plyr`, `zoo`, `xts`, `rlist`, `plotly`, `ggplot2`, `rstudioapi`. Skip the installation if those packages are already installed in the system. 
 * After the installation, run `library()` to call those packages into use, e.g. `library('TTR')`. 
 
 ### Step 3: configure Genetic Programming hyper-parameters 
-Hyperparameters are saved in an R dictionary `GP_hyperparam`, the keys of the dictionary are explained in the following. On the user interface `Double_Evolution_GP.R`, one can simply adjust those input values.
+Hyperparameters are saved in an R dictionary `GP_hyperparam`, the keys of the dictionary are explained in the following. On the user interface `first_phase_GP_setup.R`, one can simply adjust those input values.
 
 * `number of trials`: 
 defines the number of independent trading rules that the first phase will search.
@@ -57,12 +57,10 @@ It is recommended to leave the computer for a night if we have a large searching
 Alternatively, parallel computing on GP is available. Please click [here](https://github.com/ZelinC/Trading-rule-searching-Genetic-Programming-two-phase-searching-methodology/wiki/GP-parallel-computing) for information about using parallel computing to hardly cut down GP running time. 
 
 ### Step 6: :coffee: second-phase GP search
-After finishing Step 5, you can already jump to Step 7 for results checking and trading rule performance visualisation. But Step 6 can indeed help you to find even better trading rules just using the rules that you found in Step 5, and it spends much less time compared to Step 5. It took about 1.5 hours to iterate 10,000 rules with 20 years horizon on data, while the 10,000 rules generated from Step 5 took me more than a day. 
-```
-GP_hyperparam['number of evolution']  = 20
-GP_hyperparam['elite ratio']          = 0.1
-GP_hyperparam['mutation rate']        = 0.05
+After finishing Step 5, you can already jump to Step 7 for results checking and trading rule performance visualisation. But Step 6 can indeed help you to find even better trading rules just using the rules that you found in Step 5, and it spends much less time compared to Step 5. (It took me about 1.5 hours to iterate 10,000 rules with 20 years horizon on data, while the 10,000 rules generated from Step 5 took me more than a day.) 
 
+We first open `second_phase_GP_setup.R`. If 
+```
 double_evolution_GP_2nd_phase(dataframe, GP_hyperparam, train_rules = train_rule, train_fit = train_fit)
 ```
 Since the size and purpose of the second-phase search is different from the first one. We need to re-define some hyperparameters to tailor for the evoluation of a super large population. 
@@ -78,7 +76,7 @@ rule_visualisation(rule, dataframe, GP_hyperparam[['training period']], GP_hyper
 ```
 ![alt text](https://github.com/ZelinC/Trading-rule-searching-Genetic-Programming-two-phase-searching-methodology/blob/master/sample_rule_performance.png)
 
-You can also use function `rule_printer()` to check the hierarchical structure of trading rules
+You can also use function `rule_printer(rule = selected_rule, full=TRUE)` to check the hierarchical structure of trading rules:
 
 ![alt text](https://github.com/ZelinC/Trading-rule-searching-Genetic-Programming-two-phase-searching-methodology/blob/master/rule_printer.PNG)
 
