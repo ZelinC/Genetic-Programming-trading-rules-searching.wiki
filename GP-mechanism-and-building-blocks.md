@@ -51,4 +51,12 @@ Genetic Program first randomly generate a group of trading rules, then evolve th
 It has no clear conclusion in existing literature on optimal population size. You are welcome to play around with the hyper-parameters. In my research, I used small population size (30) for trading rules searching which takes the advantage of parallel computing over 10,000 populations. Then combine the searched 10,000 rules (the best one from each population) again in a big population with size 10,000 for the second round search. People can also try to run GP in only one stage with 300,000 population size, and the searching area is larger than the former. However, this methodology suffers from computational burden. It will possibly take couple of hours for 300,000 trading rules to do one iteration (evolution).
 
 ### Evolution algorihtms
+The following algorithms help we evolve one population into its next generation (a new population with the same size) such that the new population potentially includes trading rules that are better than the previous population. However, it is not guaranteed in practice. 
 
+#### Crossover
+<img src="https://github.com/ZelinC/Genetic-Programming-trading-rules-searching/blob/master/train1_crossover.png" width="700" height="350">
+
+#### Mutation
+<img src="https://github.com/ZelinC/Genetic-Programming-trading-rules-searching/blob/master/train1_mutation.png" width="700" height="350">
+
+#### Elitelism
