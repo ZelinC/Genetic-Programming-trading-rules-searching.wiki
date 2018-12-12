@@ -11,26 +11,29 @@ The short indicator is read as following: if RSI is larger than 80, the True nod
 
 Here the functions are represented by a circled node in the tree and its associated parameters if applicable are represented in diamonds. My GP has include a wide range of selected technical trading rules from `TTR` package and some widely used mathematical operators in tree-structure creation for connectivity of functions. The following table summarises the functions that are implemented in this program, and the type of functions that reveal possible connections. 
 
-| R function name | # input functions | input function types | param range | output type | comments |
-| -------------   | -------------     | -------------        | ------------- | ------------- | ------------- |
-| AND             | 2                 | Boolean              | ------------- | ------------- | ------------- |
-| OR              | 2                 | Boolean              | ------------- |
-| XOR             | 2                 | Boolean              | ------------- |
-| T               | -                 | -------------        | ------------- |
-| F               | -                 | -------------        | ------------- |
-| >               | 2                 | Float                | ------------- |
-| <               | 2                 | Float                | ------------- |
-| MAX             | 1                 | Float                | ------------- |
-| MIN             | 1                 | Float                | ------------- |
-| SMA             | 1                 | Float                | ------------- |
-| EMA             | 1                 | Float                | ------------- |
-| LAG             | 1                 | Float                | ------------- |
-| MACD            | 1                 | Float                | ------------- |
-| RSI             | 1                 | Float                | ------------- |
-| STO             | 1                 | Float                | ------------- |
-| Close price     | -                 | -------------        | ------------- |
-| Daily high price| -                 | -------------        | ------------- |
-| Daily low price | -                 | -------------        | ------------- |
+| R function name | # input functions | input function types | param range         | output type | comments |
+| -------------   | -------------     | -------------        | -------------       | ----------- | ------------- |
+| `and.fn`        | 2                 | Boolean              |  -                  | Boolean     | -              |
+| `or.fn`         | 2                 | Boolean              |  -                  | Boolean     | -              |
+| `xor.fn`        | 2                 | Boolean              |  -                  | Boolean     | -              |
+| `True.fn`       | -                 | -                    |  -                  | Boolean     | -              |
+| `False.fn`      | -                 | -                    |  -                  | Boolean     | -              |
+| `larger.fn`     | 2                 | Float                |  -                  | Boolean     | -              |
+| `smaller.fn`    | 2                 | Float                |  -                  | Boolean     | -              |
+| `runMax`        | 1                 | Float                | n = (1, 150)        | Float       | max of a series in n periods |
+| `runMin`        | 1                 | Float                | n = (1, 150)        | Float       | min of a series in n periods |
+| `SMA`           | 1                 | Float                | n = (1, 150)        | Float       | simple moving average in n periods |
+| `EMA`           | 1                 | Float                | n = (1, 150)        | Float       | exponential moving average in n periods |
+| `LAG`           | 1                 | Float                | n = (1, 150)        | Float       | n period lag |
+| `MACD.fn`       | 1                 | Float                | (26,12,9)           | Boolean     | long indicator: return True if MACD>signal, return false otherwise <br> short indicator: return True if MACD<signal, return false otherwise |
+| `RSI.fn`         | 1                 | Float               | l=(20,40)<br>h=(60,80) | Boolean     | long indicator: return True if RSI<l, return False otherwise <br> short indicator: return True if RSI>h, return false otherwise |
+| `stoch.fn`      | 1                 | Float                | l=20<br>h=80 | Boolean     | long indicator: return True if STO>signal, return False otherwise <br> short indicator: return True if STO<signal, return false otherwise |
+| `BBands.fn`     | 1                 | Float                | - | Boolean     | long indicator: return True if close price < Bolinger bands channel lower bound, return False otherwise <br> short indicator: return True if price > Bolinger bands channel, return false otherwise |
+| `KST.fn`       | 1                 | Float                 | - | Boolean     | long indicator: return True if KST>signal, return false otherwise <br> short indicator: return True if KST<signal, return false otherwise  |
+| `DonchianChannel.fn`| 1                 | Float            | - | Boolean     | long indicator: return True if close price > channel upper bound, return false otherwise <br> short indicator: return True if close price < channel lower bound, return false otherwise  |
+| Daily Close price| -                | -                    |                     | Float       |  daily close price series of the chosen exchange rate |
+| Daily high price| -                 | -                    |                     | Float       | daily high price series of the chosen exchange rate |
+| Daily low price | -                 | -                    |                     | Float       | daily low price series of the chosen exchange rate |
 
 
 ### Population of trading rules
