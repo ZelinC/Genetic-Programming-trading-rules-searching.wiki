@@ -4,7 +4,7 @@ Here explains the mechanism of Genetic Programming.
 The Genetic Programming randomly combines technical trading rules together into a tree-structured complex trading indicator.
 One trading rule has two tree-structured indicators, one for long and one for short. The following figures demonstrate a matchup of long and short trading indicators in a randomly generated trading rule by the GP. 
 
-<img src="https://github.com/ZelinC/Genetic-Programming-trading-rules-searching/blob/master/trading_rule.png" width="600" height="400">
+<img src="https://github.com/ZelinC/markdown-figures/blob/master/trading_rule.png" width="600" height="400">
 
 The long indicator is read as following: if the Price (P) is larger (>) than 5-days Exponential Moving Average (ema-5) and the Price (P) is larger(>) than 30 days Simple Moving Average (SMA-30), the long indicator generates buy signal. 
 The short indicator is read as following: if RSI is larger than 80, the True node is not contributing in signal generation as under and function, True is always true, we only need to focus the right-hand side of the tree. 
@@ -76,11 +76,11 @@ Crossover of two trading rules is operated in the following way. The figure belo
 
 This program supports only crossover at the top level. We first select the top node with equal probability from rule 1 and 2. Then we randomly take the left or right leaf below the top node in rule 1, and then randomly select the other leaf in rule 2. Finally we combine the top node and two leaves into a new indicator. The following figure shows the process.
 
-<img src="https://github.com/ZelinC/Genetic-Programming-trading-rules-searching/blob/master/train1_crossover.png" width="700" height="350">
+<img src="https://github.com/ZelinC/markdown-figures/blob/master/train1_crossover.png" width="700" height="350">
 
 #### Mutation
 Mutation happens during the crossover as a method to introduce new information into the population, and it works well in breaking the some local optima trap (although it usually leads a better local optima). 
 
 During crossover, each selected leaf has a probability to be replaced by a newly generated part. The probability can be adjusted via hyper-parameter `mutation rate`. The following figure shows that when construct the long indicator for the new trading rule, the leaves in the rule 2 did not appear in the final contruction has it has been replaced by a new part. 
 
-<img src="https://github.com/ZelinC/Genetic-Programming-trading-rules-searching/blob/master/train1_mutation.png" width="700" height="350">
+<img src="https://github.com/ZelinC/markdown-figures/blob/master/train1_mutation.png" width="700" height="350">
