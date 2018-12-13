@@ -54,7 +54,6 @@ defines the number of trading rules in each population for evolution purpose.
 ### Step 4: source the file
 ```
 source('Double_Evolution_GP_backend.R')
-source('Source_preparation.R')
 ```
 
 ### Step 5: :coffee: first-phase GP search
