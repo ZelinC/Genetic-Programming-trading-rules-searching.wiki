@@ -10,6 +10,13 @@
 ### Step 3: configure Genetic Programming hyper-parameters 
 Hyperparameters are saved in an R dictionary `GP_hyperparam`, the keys of the dictionary are explained in the following. On the user interface `first_phase_GP_setup.R`, one can simply adjust those input values.
 
+* `data file name`:
+defines the financial data file name that the program will load. The raw csv data should have seven columns
+
+| date | time | open price | daily high | daily low | close price | volume |
+| -    | -    | -          | -          | -         | -           | -      | 
+
+
 * `number of trials`: 
 defines the number of independent trading rules that the first phase will search.
 
