@@ -1,6 +1,6 @@
 
 ### Step 1: download and open user interface
-* Download function [here](https://github.com/ZelinC/Genetic-Programming-trading-rules-searching/releases), click View Raw to download. Files introduction is available in [README](https://github.com/ZelinC/Genetic-Programming-trading-rules-searching#program-folder-genetic-programming-trading-rules-searching).
+* Download the program from [here](https://github.com/ZelinC/Genetic-Programming-trading-rules-searching/releases), click View Raw to download. Files introduction is available in [README](https://github.com/ZelinC/Genetic-Programming-trading-rules-searching#program-folder-genetic-programming-trading-rules-searching).
 * Open R, and then open `first_phase_GP_setup.R`.
 
 ### Step 2: install essential R packages 
