@@ -82,13 +82,13 @@ For a selected trading rule, we can visualise its historical performance in the 
 selected_rule = top5_rules[[40]]
 rule_visualisation(rule, dataframe, GP_hyperparam[['training period']], GP_hyperparam[['validation period']], GP_hyperpar## ## am[['test period']])
 ```
-![alt text](https://github.com/ZelinC/Trading-rule-searching-Genetic-Programming-two-phase-searching-methodology/blob/master/sample_rule_performance.png)
+![alt text](https://github.com/ZelinC/markdown-figures/blob/master/sample_rule_performance.png)
 
 You can also use function `rule_printer(rule = selected_rule, full=TRUE)` to check the hierarchical structure of trading rules:
 
-![alt text](https://github.com/ZelinC/Trading-rule-searching-Genetic-Programming-two-phase-searching-methodology/blob/master/rule_printer.PNG)
+![alt text](https://github.com/ZelinC/markdown-figures/blob/master/rule_printer.PNG)
 
-It is hard to explain the buy rule using words, but as long as we under the hierarchical structure, it will be easy to understand how a rule works. We take the sell rule for an explanation given its simple structure. 
+It is not simple to explain the buy rule using words, but as long as we under the hierarchical structure, it will be easy to understand how a rule works. We take the sell rule for an explanation given its simple structure. 
 
 The sell rule says that we make an XOR gate on the indicator generated from `MACD.fn` and `smaller.fn`. `MACD.fn` works the same as how we look at MACD for a short indicator, as the signal line cross below the MACD line. `smaller.fn` compares the Exponential Moving Average of period high price in the past 25 periods, and the Simple Moving Average of the period close price in the past 126 periods. Click click [here](https://github.com/ZelinC/Trading-rule-searching-Genetic-Programming-two-phase-searching-methodology/wiki/GP-mechanism-and-building-blocks) for more information about the construction of trading rules.
 
